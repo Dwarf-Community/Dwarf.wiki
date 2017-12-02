@@ -1,9 +1,13 @@
 First off, create a new Git repository for your extension. Once you have done that, clone it and create the following files in it:
 
 `__init__.py` (for metadata)
+
 `api.py` (for exposing extension functionality)
+
 `commands.py` (for adding bot commands)
+
 `models.py` (optional, for adding data models)
+
 `serializers.py` (optional, for adding REST API endpoints)
 
 **__init__.py**
