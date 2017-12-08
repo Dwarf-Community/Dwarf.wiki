@@ -1,23 +1,23 @@
 First off, you need Python 3.5 or above, PostgreSQL (optional, but recommended) and Redis (the Windows port works, too). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv:
-`pip3 install virtualenv`
-Once you have that, create a virtual environment as follows:
-`virtualenv path/to/where/you/want/to/create/your/virtualenv`
-Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:
-`source /djangoenv/bin/activate`
-And on Windows:
-`/djangoenv/Scripts/activate.bat`
-(Replace /djangoenv with the path to your virtual environment.) You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:
-`pip install django redis django-redis-cache psycopg2 discord.py`
-After you've done that, start a new Django project in a directory of your choice as follows:
-`django-admin startproject project-name`
-(Replace project-name with the name of your project, e.g. dwarfproject, mybot or mysite. Do NOT name it dwarf, though.) This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):
-`git clone https://github.com/Dwarf-Community/dwarf`
-`cd dwarf`
-`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions`
-`git clone https://github.com/Dwarf-Community/Dwarf-Docs docs`
-You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:
-- Set the database backend to PostgreSQL (recommended):
-    Example:
+`pip3 install virtualenv`    
+Once you have that, create a virtual environment as follows:      
+`virtualenv path/to/where/you/want/to/create/your/virtualenv`        
+Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:       
+`source /djangoenv/bin/activate`       
+And on Windows:       
+`/djangoenv/Scripts/activate.bat`       
+(Replace /djangoenv with the path to your virtual environment.) You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:        
+`pip install django redis django-redis-cache psycopg2 discord.py`       
+After you've done that, start a new Django project in a directory of your choice as follows:         
+`django-admin startproject project-name`        
+(Replace project-name with the name of your project, e.g. dwarfproject, mybot or mysite. Do NOT name it dwarf, though.) This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):         
+`git clone https://github.com/Dwarf-Community/dwarf`         
+`cd dwarf`         
+`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions`       
+`git clone https://github.com/Dwarf-Community/Dwarf-Docs docs`      
+You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:       
+- Set the database backend to PostgreSQL (recommended):       
+    Example:      
 ```python
     DATABASES = {
         'default': {
@@ -98,6 +98,6 @@ Finally, you have to let Django setup the database for you:
 
 That should be it for now. There will be more things to install as soon as the web front-end part will be released, such as nginx and gunicorn, so keep an eye at [our Discord server](https://discord.gg/rAHwvyE)! :)
 
-You can start the bot by going to your Django project's directory and issueing the following command (after you activated your virtualenv as described above):
-`python manage.py startbot`
+You can start the bot by going to your Django project's directory and issueing the following command (after you activated your virtualenv as described above):       
+`python manage.py startbot`      
 Have fun! If you need help, drop by the Discord server and we'll try to help you. ^-^
