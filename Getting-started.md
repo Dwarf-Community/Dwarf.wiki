@@ -1,21 +1,37 @@
 First off, you need Python 3.5 or above, PostgreSQL (optional, but recommended) and Redis (the Windows port works, too). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv:
+
 `pip3 install virtualenv`    
+
 Once you have that, create a virtual environment as follows:      
+
 `virtualenv path/to/where/you/want/to/create/your/virtualenv`        
+
 Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:       
+
 `source /djangoenv/bin/activate`       
+
 And on Windows:       
+
 `/djangoenv/Scripts/activate.bat`       
+
 (Replace /djangoenv with the path to your virtual environment.) You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:        
+
 `pip install "django>=1.11,<2.0" redis aioredis hiredis django-redis-cache djangorestframework psycopg2 "discord.py>=0.16,<1.0"`       
+
 After you've done that, start a new Django project in a directory of your choice as follows:         
+
 `django-admin startproject project-name`        
+
 (Replace project-name with the name of your project, e.g. dwarfproject. Do NOT name it dwarf, though.) This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):         
-`git clone https://github.com/Dwarf-Community/dwarf`         
-`cd dwarf`         
-`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions`       
+
+`git clone https://github.com/Dwarf-Community/dwarf` 
+`cd dwarf` 
+`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions` 
+
 Optional:
+
 `git clone https://github.com/Dwarf-Community/Dwarf-Docs docs`      
+
 You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:       
 - Set the database backend to PostgreSQL (recommended):       
     Example:      
@@ -93,9 +109,10 @@ urlpatterns = [
 Keep in mind that Django checks these `urlpatterns` from top to bottom, so if you'd put the second urlpattern above the first in the above example, you wouldn't be able to access anything via the web interface but Dwarf.
 
 Finally, you have to let Django setup the database for you:
-`python manage.py makemigrations`
-`python manage.py makemigrations dwarf`
-`python manage.py migrate`
+
+`python manage.py makemigrations`         
+`python manage.py makemigrations dwarf`         
+`python manage.py migrate`       
 
 That should be it for now. There will be more things to install as soon as the web front-end part will be released, such as nginx and gunicorn, so keep an eye at [our Discord server](https://discord.gg/rAHwvyE)! :)
 
