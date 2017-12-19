@@ -26,11 +26,7 @@ After you've done that, start a new Django project in a directory of your choice
 
 `git clone https://github.com/Dwarf-Community/dwarf` 
 `cd dwarf` 
-`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions` 
-
-Optional:
-
-`git clone https://github.com/Dwarf-Community/Dwarf-Docs docs`      
+`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions`     
 
 You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:       
 - Set the database backend to PostgreSQL (recommended):       
