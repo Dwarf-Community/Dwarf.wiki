@@ -114,4 +114,4 @@ That should be it for now. There will be more things to install as soon as the w
 
 You can start the bot by going to your Django project's directory and issueing the following command (after you activated your virtualenv as described above):       
 `python manage.py startbot`      
-Have fun! If you need help, drop by the Discord server and we'll try to help you. ^-^
+Have fun! If you need help, drop by the Discord server and we'll try to help you.
