@@ -61,7 +61,7 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
 ```python
     AUTH_USER_MODEL = 'dwarf.User'
 ```
-- You also have to add your Redis credentials to settings.py (Redis ia currently the only cache backend available for Dwarf):
+- You also have to add your Redis credentials to settings.py (Redis is currently the only cache backend available for Dwarf):
 ```python
 DWARF_CACHE_BACKEND = {
     'redis': {
