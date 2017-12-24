@@ -44,7 +44,7 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
         }
     }
 ```
-- Add Dwarf to your installed apps:
+- Add Dwarf and the REST framework to your installed apps:
     Example:
 ```python
     INSTALLED_APPS = [
@@ -54,6 +54,7 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
         'django.contrib.sessions',
         'django.contrib.messages',
         'django.contrib.staticfiles',
+        'rest_framework',
         'dwarf.apps.DwarfConfig',
     ]
 ```
