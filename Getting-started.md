@@ -1,4 +1,4 @@
-First off, you need Python 3.5 or above, PostgreSQL (optional, but recommended) and Redis ([the Windows port](https://github.com/MicrosoftArchive/redis/releases) works, too). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv:
+First off, you need Python 3.5 or above, PostgreSQL (optional, but recommended) and Redis ([the Windows port](https://github.com/MicrosoftArchive/redis/releases) works, too, just make sure you run `redis-server.exe` as Admin). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv:
 
 `pip3 install virtualenv`    
 
