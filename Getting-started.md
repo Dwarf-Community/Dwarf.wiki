@@ -1,22 +1,38 @@
-First off, you need Python 3.5 or above, PostgreSQL (optional, but recommended) and Redis ([the Windows port](https://github.com/MicrosoftArchive/redis/releases) works, too, just make sure you run `redis-server.exe` as Admin). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv:
+First off, you need **Python 3.5** or above and **Redis** ([the Windows port](https://github.com/MicrosoftArchive/redis/releases) works, too, just make sure you run `redis-server.exe` as Administrator). After you installed the requirements (if necessary), start a terminal session (cmd.exe on Windows) and install virtualenv (using a virtualenv is **required**):
 
-`pip3 install virtualenv`    
+```
+pip3 install virtualenv
+```    
 
-Once you have that, create a virtual environment as follows:      
+Once you have that, create a virtual environment as follows:
 
-`virtualenv path/to/where/you/want/to/create/your/virtualenv`        
+```
+virtualenv path/to/where/you/want/to/create/your/virtualenv
+```
 
-Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:       
+Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:
 
-`source /djangoenv/bin/activate`       
+```
+source /djangoenv/bin/activate
+```
 
-And on Windows:       
+And on Windows:
 
-`/djangoenv/Scripts/activate.bat`       
+```
+/djangoenv/Scripts/activate.bat`
+```
 
-(Replace /djangoenv with the path to your virtual environment.) You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:        
+(Replace /djangoenv with the path to your virtual environment.)
+You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:
 
-`pip install "django>=1.11,<2.0" redis aioredis hiredis django-redis-cache djangorestframework psycopg2 "discord.py>=0.16,<1.0"`       
+```
+pip install django redis django-redis-cache djangorestframework psycopg2 "git+https://github.com/Rapptz/discord.py@rewrite"
+pip install aioredis --no-deps
+```
+
+If you're on Linux or have Microsoft Visual Studio installed on your Windows system, install the hiredis Redis parser as well to speed up access to the Redis database:
+
+```pip install hiredis`
 
 After you've done that, start a new Django project in a directory of your choice as follows:         
 
