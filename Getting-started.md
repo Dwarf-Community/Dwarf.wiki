@@ -2,7 +2,7 @@ First off, you need **Python 3.5** or above and **Redis** ([the Windows port](ht
 
 ```
 pip3 install virtualenv
-```    
+```
 
 Once you have that, create a virtual environment as follows:
 
@@ -51,7 +51,7 @@ cd dwarf
 git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions
 ```
 
-You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:       
+You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:
 - Set the database backend to PostgreSQL (recommended):
     Example:
 
@@ -69,7 +69,7 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
     }
 ```
 
-- Add Dwarf and the REST framework to your installed apps:
+- Add Dwarf (`dwarf.apps.DwarfConfig`) and the REST framework (`rest_framework`) to your installed apps:
     Example:
 
 ```python
@@ -80,8 +80,8 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
         'django.contrib.sessions',
         'django.contrib.messages',
         'django.contrib.staticfiles',
-        'rest_framework',
-        'dwarf.apps.DwarfConfig',
+        'rest_framework',  # this adds the REST framework
+        'dwarf.apps.DwarfConfig',  # this adds Dwarf
     ]
 ```
 
@@ -104,7 +104,7 @@ DWARF_CACHE_BACKEND = {
 }
 ```
 
-Now that you've done that, you need to decide at which URL you want to make Dwarf's web front-end available. Open `/project-name/project-name/urls.py` and make it look something like this:
+Now that you've done that, you need to decide at which URL you want to make Dwarf's web frontend available. Open `/project-name/project-name/urls.py` and make it look something like this:
 
 ```python
 from django.conf.urls import url, include
