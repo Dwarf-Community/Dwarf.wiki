@@ -36,19 +36,25 @@ If you're on Linux or have Microsoft Visual Studio installed on your Windows sys
 pip install hiredis
 ```
 
-After you've done that, start a new Django project in a directory of your choice as follows:         
+After you've done that, start a new Django project in a directory of your choice as follows:
 
-```django-admin startproject project-name`        
+```
+django-admin startproject project-name
+```
 
-(Replace project-name with the name of your project, e.g. dwarfproject. Do NOT name it dwarf, though.) This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):         
+(Replace project-name with the name of your project, e.g. dwarfproject. Do NOT name it dwarf, though.)
+This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):
 
-`git clone https://github.com/Dwarf-Community/dwarf`         
-`cd dwarf`         
-`git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions`       
+```
+git clone https://github.com/Dwarf-Community/dwarf
+cd dwarf
+git clone https://github.com/Dwarf-Community/Dwarf-Extensions extensions
+```
 
 You now need to adjust the settings.py file (in `/project-name/project-name`) as follows:       
-- Set the database backend to PostgreSQL (recommended):       
-    Example:      
+- Set the database backend to PostgreSQL (recommended):
+    Example:
+
 ```python
     DATABASES = {
         'default': {
@@ -62,8 +68,10 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
         }
     }
 ```
+
 - Add Dwarf and the REST framework to your installed apps:
     Example:
+
 ```python
     INSTALLED_APPS = [
         'django.contrib.admin',
@@ -76,11 +84,15 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
         'dwarf.apps.DwarfConfig',
     ]
 ```
+
 - Register Dwarf's user model as the user model used for authentication:
+
 ```python
     AUTH_USER_MODEL = 'dwarf.User'
 ```
+
 - You also have to add your Redis credentials to settings.py (Redis is currently the only cache backend available for Dwarf):
+
 ```python
 DWARF_CACHE_BACKEND = {
     'redis': {
@@ -91,7 +103,9 @@ DWARF_CACHE_BACKEND = {
     }
 }
 ```
+
 Now that you've done that, you need to decide at which URL you want to make Dwarf's web front-end available. Open `/project-name/project-name/urls.py` and make it look something like this:
+
 ```python
 from django.conf.urls import url, include
 from django.contrib import admin
@@ -101,7 +115,9 @@ urlpatterns = [
     url(r'^dwarf/', include('dwarf.urls')),
 ]
 ```
+
 Take a closer look at `r'^dwarf/'`. That is a so-called regular expression that defines where Dwarf should be made accessible. If you want to host Dwarf at `discord/`, your `urlpatterns` would look like this:
+
 ```python
 from django.conf.urls import url, include
 from django.contrib import admin
@@ -111,7 +127,9 @@ urlpatterns = [
     url(r'^discord/', include('dwarf.urls')),
 ]
 ```
+
 If you want to host it at the root, your `urlpatterns` would look as follows:
+
 ```python
 from django.conf.urls import url, include
 from django.contrib import admin
@@ -121,16 +139,19 @@ urlpatterns = [
     url(r'^', include('dwarf.urls')),
 ]
 ```
+
 Keep in mind that Django checks these `urlpatterns` from top to bottom, so if you'd put the second urlpattern above the first in the above example, you wouldn't be able to access anything via the web interface but Dwarf.
 
 Finally, you have to let Django setup the database for you:
 
-`python manage.py makemigrations`         
-`python manage.py makemigrations dwarf`         
-`python manage.py migrate`       
+```
+python manage.py makemigrations
+python manage.py makemigrations dwarf
+python manage.py migrate
+```
 
-That should be it for now. There will be more things to install as soon as the web front-end part will be released, such as nginx and gunicorn, so keep an eye at [our Discord server](https://discord.gg/rAHwvyE)! :)
+That should be it for now. There will be more things to install as soon as the web front-end part will be released, such as nginx and gunicorn, so keep an eye at [our Discord server](https://discord.gg/rAHwvyE).
 
-You can start the bot by going to your Django project's directory and issueing the following command (after you activated your virtualenv as described above):       
-`python manage.py startbot`      
+You can start the bot by going to your Django project's directory and issueing the following command (after you activated your virtualenv as described above): `python manage.py startbot`
+
 Have fun! If you need help, drop by the Discord server and we'll try to help you.
