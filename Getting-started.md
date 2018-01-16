@@ -32,11 +32,13 @@ pip install aioredis --no-deps
 
 If you're on Linux or have Microsoft Visual Studio installed on your Windows system, install the hiredis Redis parser as well to speed up access to the Redis database:
 
-```pip install hiredis`
+```
+pip install hiredis
+```
 
 After you've done that, start a new Django project in a directory of your choice as follows:         
 
-`django-admin startproject project-name`        
+```django-admin startproject project-name`        
 
 (Replace project-name with the name of your project, e.g. dwarfproject. Do NOT name it dwarf, though.) This will create the folder structure of your Django project. Now you can download Dwarf by going to your project directory (`cd project-name`) and issueing the following (use Git Bash for this if you're on Windows):         
 
