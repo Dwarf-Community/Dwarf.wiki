@@ -10,20 +10,20 @@ Once you have that, create a virtual environment as follows:
 virtualenv path/to/where/you/want/to/create/your/virtualenv
 ```
 
-Any path will do; I'd suggest `/djangoenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:
+Any path will do; I'd suggest `/dwarfenv`. After you've created the virtualenv, you'll need to enter/activate it. On Linux, that would be:
 
 ```
-source /djangoenv/bin/activate
+source /dwarfenv/bin/activate
 ```
 
 And on Windows:
 
 ```
-/djangoenv/Scripts/activate.bat`
+/dwarfenv/Scripts/activate.bat`
 ```
 
-(Replace /djangoenv with the path to your virtual environment.)
-You should now see the name of your virtualenv in brackets (e.g. `(djangoenv)`). If you do, you can now start installing the requirements:
+(Replace /dwarfenv with the path to your virtual environment.)
+You should now see the name of your virtualenv in brackets (e.g. `(dwarfenv)`). If you do, you can now start installing the requirements:
 
 ```
 pip install django redis django-redis-cache djangorestframework psycopg2 "git+https://github.com/Rapptz/discord.py@rewrite"
