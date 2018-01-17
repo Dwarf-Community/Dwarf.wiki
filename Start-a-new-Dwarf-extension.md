@@ -2,25 +2,32 @@ First off, create a new Git repository for your extension. Once you have done th
 
 `__init__.py` (for metadata)
 
-`api.py` (for exposing extension functionality)
+`controller.py` (for exposing extension functionality)
 
-`commands.py` (for adding bot commands)
+`cog.py` (for adding bot commands, Discord event listeners and background tasks)
+
+`requirements.txt` (optional, for defining package requirements of this extension)
 
 `models.py` (optional, for adding data models)
 
+`views.py` (optional, for adding web frontend views)
+
 `serializers.py` (optional, for adding REST API endpoints)
+
+`urls.py` (optional, for adding web frontend URLs)
+
+`permissions.py` (optional, for fine-tuning REST API permissions)
 
 **__init__.py**
 ```py
 dependencies = []  # extensions this extension requires in order to work properly
-requirements = []  # PyPI packages this extension requires in order to work properly
 ```
 
-**api.py**
+**controller.py**  
 
-`empty file`
+`empty file`  
 
-**commands.py**
+**cog.py**
 ```py
 import discord
 from discord.ext import commands
