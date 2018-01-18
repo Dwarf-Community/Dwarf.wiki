@@ -10,7 +10,7 @@ If you haven't already, [[start a new Dwarf extension]].
 
 ## Adding commands, event listeners and background tasks
 
-```cog.py```
+**cog.py**
 
 Dwarf uses the `discord.py` Discord API library to interface with Discord. As a result, commands and event listeners are to be placed inside so-called cogs, specifically, inside a class inside the cog module (the class is the actual cog). A cog is simply a class that holds the commands, event listeners and background tasks of an extension.
 
@@ -93,35 +93,33 @@ Creating a task that will execute continuously:
 
 ## Store data in the database
 
-```models.py```
+**models.py**
 
 ## Externalise and expose the extension's logic
 
-```controller.py```
-
-
+**controller.py**
 
 ## Extend the web frontend
 
-```views.py```
+**views.py**
 
 ## Serialize the extension's data and logic
 
-```serializers.py```
+**serializers.py**
 
 ## Expose pages and serialized data to the web
 
-```urls.py```
+**urls.py**
 
 ## Fine-tune API permissions
 
-```permissions.py```
+**permissions.py**
 
 ## Adding extra metadata
 
 ### Version your extension
 
-```__init__.py```
+**__init__.py**
 
 Dwarf supports [semantic versioning](https://semver.org/) of extensions. You can add version information to your extension by adding the following to your `__init__.py`:
 
@@ -131,7 +129,7 @@ __version__ = '1.0.0'
 
 ### Add package requirements to your extension
 
-```requirements.txt```
+**requirements.txt**
 
 If your extension requires an external package that can be installed via pip, add the requirement to your requirements.txt. For instance:
 
