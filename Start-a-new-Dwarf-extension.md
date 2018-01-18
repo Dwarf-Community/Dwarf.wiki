@@ -21,11 +21,8 @@ First off, create a new Git repository for your extension. Once you have done th
 **__init__.py**
 ```py
 dependencies = []  # extensions this extension requires in order to work properly
-```
-
-**controller.py**  
-
-`empty file`  
+incompatibles = []  # extensions this extension is not compatible with
+``` 
 
 **cog.py**
 ```py
@@ -44,16 +41,6 @@ class ExtensionNameHere:
 
 def setup(bot):
     bot.add_cog(ExtensionNameHere(bot))
-```
-
-**models.py**
-```py
-from django.db import models
-```
-
-**serializers.py**
-```py
-from rest_framework import serializers
 ```
 
 Stash all these files, commit (e.g. “Initial commit”) and push.
