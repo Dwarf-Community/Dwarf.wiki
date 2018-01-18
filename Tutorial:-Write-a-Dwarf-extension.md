@@ -12,7 +12,7 @@ If you haven't already, [[start a new Dwarf extension]].
 
 ```cog.py```
 
-Dwarf uses the discord.py library to interface with Discord. As a result, commands and event listeners are to be placed inside so-called cogs, specifically, inside a class inside the cog module (the class is the actual cog). A cog is simply a class that holds the commands, event listeners and background tasks of an extension.
+Dwarf uses the `discord.py` Discord API library to interface with Discord. As a result, commands and event listeners are to be placed inside so-called cogs, specifically, inside a class inside the cog module (the class is the actual cog). A cog is simply a class that holds the commands, event listeners and background tasks of an extension.
 
 ### Create new commands
 
