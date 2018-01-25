@@ -21,8 +21,8 @@ First off, create a new Git repository for your extension. Once you have done th
 **\_\_init\_\_.py**
 
 ```py
-dependencies = set()  # extensions this extension requires in order to work properly
-incompatibles = set()  # extensions this extension is not compatible with
+dependencies = ()  # extensions this extension requires in order to work properly
+incompatibles = ()  # extensions this extension is not compatible with
 ``` 
 
 **cog.py**
