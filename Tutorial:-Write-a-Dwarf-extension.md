@@ -60,35 +60,14 @@ Every event can require its listeners to accept different arguments; check the [
 
 ### Run logic in the background
 
-Any coroutine function defined in the cog class whose name starts with `do_` is recognized as a background task to be ran as soon as the bot is connected to Discord. Such a background task must take a state parameter (usually called `state`). The state is simply a `dict` in which the task can store its progress in, for instance. You don't have to use the state, but the task will start from scratch if it wasn't done executing when the connection to Discord gets interrupted or the bot is being restarted. Examples:
-
-Creating a task that executes once on startup:
-
-```python
-    async def do_say_hello(self, state):
-        step = state.setdefault('step', 1)
-        if step == 1:
-            print('Step 1')
-            step = state['step'] = 2
-        if step == 2:
-            print('Step 2')
-            step = state['step'] = 3
-        if step == 3:
-            print('Step 3')
-        return
-```
-
-Creating a task that will execute continuously:
+Any coroutine function defined in the cog class whose name starts with `do_` is recognized as a background task to be ran as soon as the bot is connected to Discord.
+Example:
 
 ```python
-    async def do_say_hello_every_minute(state):
-        seconds_passed = state.setdefault('seconds_passed', 0)
+    async def do_say_hello_every_minute():
         while True:
-            if seconds_passed == 60:
-                print("Hello World!")
-                seconds_passed = state['seconds_passed'] = 0
-            await asyncio.sleep(1)
-            seconds_passed = state['seconds_passed'] += 1
+            print("Hello World!")
+            await asyncio.sleep(60)
 ```
 
 ## Store data in the database
