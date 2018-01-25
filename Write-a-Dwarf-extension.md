@@ -1,4 +1,4 @@
-This tutorial will guide you through every step of building a new Dwarf extension.
+These instructions will guide you through every step of building a new Dwarf extension.
 
 ## Installing an instance of Dwarf
 
