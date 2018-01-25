@@ -18,13 +18,15 @@ First off, create a new Git repository for your extension. Once you have done th
 
 `permissions.py` (optional, for fine-tuning REST API permissions)
 
-**__init__.py**
+**\_\_init\_\_.py**
+
 ```py
 dependencies = []  # extensions this extension requires in order to work properly
 incompatibles = []  # extensions this extension is not compatible with
 ``` 
 
 **cog.py**
+
 ```py
 import discord
 from discord.ext import commands
