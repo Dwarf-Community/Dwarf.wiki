@@ -37,8 +37,8 @@ from dwarf import Cog
 
 
 class ExtensionNameHere(Cog):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, bot, *args, **kwargs):
+        super().__init__(bot, *args, **kwargs)
 ```
 
 Stash all these files, commit (e.g. “Initial commit”) and push.
