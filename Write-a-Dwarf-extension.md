@@ -10,7 +10,7 @@ If you haven't already, [[start a new Dwarf extension]].
 
 ## Adding commands, event listeners and background tasks
 
-**cog.py**
+**cogs.py**
 
 Dwarf uses the `discord.py` Discord API library to interface with Discord. As a result, commands and event listeners are to be placed inside so-called cogs, specifically, inside a class inside the cog module (the class is the actual cog). A cog is simply a class that holds the commands, event listeners and background tasks of an extension.
 
@@ -27,8 +27,8 @@ To add a new command, define a coroutine function using `async def`, add a param
         t_1 = time.perf_counter()
         await ctx.trigger_typing()  # tell Discord that the bot is "typing", which is a very simple request
         t_2 = time.perf_counter()
-        time_delta = round((t2-t1)*1000)  # calculate the time needed to trigger typing
-        await ctx.send("Pong.\nTime: {}ms".format(time_delta))  # send a message telling the user the calculated ping time
+        time_delta = round((t_2-t_1)*1000)  # calculate the time needed to trigger typing
+        await ctx.send("Pong.\nTime: {}ms".format(time_delta))  # tell the user the calculated ping time
 ```
 
 To provide the command you added with some functionality, check out [discord.py's documentation on creating commands](http://discordpy.readthedocs.io/en/rewrite/ext/commands/commands.html), the [documentation on the command decorator](http://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html#command) and the [documentation on the Context object](http://discordpy.readthedocs.io/en/rewrite/ext/commands/api.html#context) (`ctx`). **Hint:** There is one difference when writing commands using pure discord.py compared to using Dwarf; with Dwarf, command groups are created implicitly as needed. All you need to do to group commands is to prefix the name of the command with the group name followed by an underscore. Groups are resolved recursively, so it is possible to create a command inside a group inside a group, and so on. Example:
@@ -70,6 +70,15 @@ Example:
             await asyncio.sleep(60)
 ```
 
+### Execute logic whenever the bot loads the extension
+
+If the `cogs` module has a `setup` function, the `setup` function is executed whenever the bot loads the extension. A `setup` function takes two parameters, the `bot` and `extension`, which is the name of the extension the `cogs` module belongs to. The `setup` function also has to call `bot.add_cog` to add an instance of each Cog you want to be added to the bot. Example:
+
+```python
+def setup(bot, extension)
+    bot.add_cog(MyCog(bot, extension))
+```
+
 ## Store data in the database
 
 **models.py**
@@ -98,7 +107,7 @@ Example:
 
 ### Version your extension
 
-**__init__.py**
+**\_\_init\_\_.py**
 
 Dwarf supports [semantic versioning](https://semver.org/) of extensions. You can add version information to your extension by adding the following to your `__init__.py`:
 
