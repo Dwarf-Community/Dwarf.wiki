@@ -56,39 +56,39 @@ You now need to adjust the settings.py file (in `/project-name/project-name`) as
     Example:
 
 ```python
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'databasename',
-            'USER': 'someuser',
-            'PASSWORD': 'S3kr1t!',
-            'HOST': 'localhost',
-            'PORT': '5432',
-            'CONN_MAX_AGE': 30,  # in seconds
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'databasename',
+        'USER': 'someuser',
+        'PASSWORD': 'S3kr1t!',
+        'HOST': 'localhost',
+        'PORT': '5432',
+        'CONN_MAX_AGE': 30,  # in seconds
     }
+}
 ```
 
 - Add Dwarf (`dwarf.apps.DwarfConfig`) and the REST framework (`rest_framework`) to your installed apps:
     Example:
 
 ```python
-    INSTALLED_APPS = [
-        'django.contrib.admin',
-        'django.contrib.auth',
-        'django.contrib.contenttypes',
-        'django.contrib.sessions',
-        'django.contrib.messages',
-        'django.contrib.staticfiles',
-        'rest_framework',  # this adds the REST framework
-        'dwarf.apps.DwarfConfig',  # this adds Dwarf
-    ]
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'rest_framework',  # this adds the REST framework
+    'dwarf.apps.DwarfConfig',  # this adds Dwarf
+]
 ```
 
 - Register Dwarf's user model as the user model used for authentication:
 
 ```python
-    AUTH_USER_MODEL = 'dwarf.User'
+AUTH_USER_MODEL = 'dwarf.User'
 ```
 
 - You also have to add your Redis credentials to settings.py (Redis is currently the only cache backend available for Dwarf):
